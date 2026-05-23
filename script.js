@@ -4,8 +4,13 @@ let currentSubject = '';
 let currentQuestions = [];
 let currentQuestionIndex = 0;
 let score = 0;
-let globalScores = {};
-let subjectStates = {};
+let globalScores = JSON.parse(localStorage.getItem('icfes_scores')) || {};
+let subjectStates = JSON.parse(localStorage.getItem('icfes_states')) || {};
+
+function saveState() {
+    localStorage.setItem('icfes_states', JSON.stringify(subjectStates));
+    localStorage.setItem('icfes_scores', JSON.stringify(globalScores));
+}
 
 // Referencias del DOM
 const mainMenu = document.getElementById('main-menu');
@@ -53,6 +58,7 @@ function startSubject(subjectKey) {
             score: 0,
             finished: false
         };
+        saveState();
     }
     
     // Cargar estado guardado
@@ -103,6 +109,7 @@ function selectOption(selectedIndex, correctIndex, buttonElement) {
         buttonElement.classList.add('correct');
         score++;
         subjectStates[currentSubject].score = score; // Guardar score
+        saveState();
         explanationTitle.textContent = '¡Correcto! 🌟';
         explanationTitle.style.color = '#2ED573';
         explanationText.textContent = currentQ.exp || `¡Muy bien! La respuesta correcta es "${correctWord}".`;
@@ -124,6 +131,7 @@ function selectOption(selectedIndex, correctIndex, buttonElement) {
     nextBtn.onclick = () => {
         currentQuestionIndex++;
         subjectStates[currentSubject].currentIndex = currentQuestionIndex; // Guardar progreso
+        saveState();
         
         if (currentQuestionIndex < currentQuestions.length) {
             loadQuestion();
@@ -165,6 +173,7 @@ function showResults() {
         score: score,
         total: currentQuestions.length
     };
+    saveState();
     
     progress.style.width = '100%';
     questionCounter.textContent = '¡Completado!';
