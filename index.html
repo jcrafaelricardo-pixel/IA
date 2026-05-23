@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Mi Primer Examen de Inglés!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>🌟 ¡Simulacro de Inglés Divertido! 🌟</h1>
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+            <p id="question-counter">Pregunta 1 de 40</p>
+        </header>
+
+        <main id="quiz-container">
+            <div class="question-card" id="question-card">
+                <div class="graphic" id="graphic">🐶</div>
+                <h2 id="question-text">¿Cómo se dice "Perro" en inglés?</h2>
+                <div class="options" id="options-container">
+                    <!-- Options will be injected here by JS -->
+                </div>
+                
+                <!-- Contenedor de explicación y sonido -->
+                <div id="explanation-container" class="hidden">
+                    <h3 id="explanation-title"></h3>
+                    <p id="explanation-text"></p>
+                    <div class="action-buttons">
+                        <button id="pronounce-btn" class="action-btn sound-btn">🔊 Escuchar</button>
+                        <button id="next-btn" class="action-btn next-btn">Siguiente ➡️</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div id="result-screen" class="hidden">
+            <h2 id="final-message">¡Gran Trabajo!</h2>
+            <div class="score-display">
+                <span id="score">0</span> / 40
+            </div>
+            <div class="graphic-large" id="result-graphic">🏆</div>
+            <button id="restart-btn" onclick="restartQuiz()">Jugar de Nuevo 🔄</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
