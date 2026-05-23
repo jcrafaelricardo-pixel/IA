@@ -1,57 +1,59 @@
 const questions = [
-    // Animales
-    { q: '¿Cómo se dice "Perro"?', g: '🐶', options: ['Cat', 'Dog', 'Pig', 'Cow'], correct: 1 },
-    { q: '¿Cómo se dice "Gato"?', g: '🐱', options: ['Dog', 'Mouse', 'Cat', 'Fish'], correct: 2 },
-    { q: '¿Cómo se dice "Vaca"?', g: '🐮', options: ['Cow', 'Horse', 'Pig', 'Duck'], correct: 0 },
-    { q: '¿Cómo se dice "Cerdo"?', g: '🐷', options: ['Sheep', 'Pig', 'Cow', 'Rabbit'], correct: 1 },
-    { q: '¿Cómo se dice "Caballo"?', g: '🐴', options: ['Duck', 'Chicken', 'Horse', 'Bird'], correct: 2 },
-    { q: '¿Cómo se dice "Pájaro"?', g: '🐦', options: ['Bird', 'Fish', 'Frog', 'Dog'], correct: 0 },
-    { q: '¿Cómo se dice "Pez"?', g: '🐟', options: ['Turtle', 'Fish', 'Shark', 'Cat'], correct: 1 },
-    { q: '¿Cómo se dice "Ratón"?', g: '🐭', options: ['Mouse', 'Monkey', 'Pig', 'Bear'], correct: 0 },
-    { q: '¿Cómo se dice "Oso"?', g: '🐻', options: ['Lion', 'Tiger', 'Bear', 'Wolf'], correct: 2 },
-    { q: '¿Cómo se dice "León"?', g: '🦁', options: ['Zebra', 'Lion', 'Elephant', 'Monkey'], correct: 1 },
+    // Vocabulary: Family Members
+    { q: 'Who is she? (¿Quién es ella?)', g: '👩', options: ['She is my father', 'She is my mother', 'She is my brother', 'She is my grandpa'], correct: 1 },
+    { q: 'Who is he? (¿Quién es él?)', g: '👨', options: ['He is my sister', 'He is my baby', 'He is my father', 'He is my grandma'], correct: 2 },
+    { q: 'Who is he? (¿Quién es él?)', g: '👦', options: ['He is my brother', 'He is my mother', 'He is my sister', 'He is my aunt'], correct: 0 },
+    { q: 'Who is she? (¿Quién es ella?)', g: '👧', options: ['She is my uncle', 'She is my brother', 'She is my father', 'She is my sister'], correct: 3 },
+    { q: 'Who is he? (¿Quién es él?)', g: '👴', options: ['He is my grandma', 'He is my grandpa', 'He is my sister', 'He is my baby'], correct: 1 },
     
-    // Colores
-    { q: '¿Qué color es "Rojo"?', g: '🔴', options: ['Blue', 'Green', 'Red', 'Yellow'], correct: 2 },
-    { q: '¿Qué color es "Azul"?', g: '🔵', options: ['Blue', 'Red', 'Black', 'White'], correct: 0 },
-    { q: '¿Qué color es "Amarillo"?', g: '🟡', options: ['Green', 'Orange', 'Yellow', 'Purple'], correct: 2 },
-    { q: '¿Qué color es "Verde"?', g: '🟢', options: ['Red', 'Green', 'Brown', 'Blue'], correct: 1 },
-    { q: '¿Qué color es "Naranja"?', g: '🟠', options: ['Pink', 'Yellow', 'Orange', 'Red'], correct: 2 },
+    // Identifying Animals
+    { q: 'What animal is this?', g: '🐶', options: ['It is a cat', 'It is a bird', 'It is a dog', 'It is a fish'], correct: 2 },
+    { q: 'What animal is this?', g: '🐱', options: ['It is a monkey', 'It is a cat', 'It is a cow', 'It is a pig'], correct: 1 },
+    { q: 'What animal is this?', g: '🦁', options: ['It is a lion', 'It is a tiger', 'It is a bear', 'It is a horse'], correct: 0 },
+    { q: 'What animal is this?', g: '🐘', options: ['It is a mouse', 'It is a snake', 'It is an elephant', 'It is a turtle'], correct: 2 },
+    { q: 'What animal is this?', g: '🐒', options: ['It is a frog', 'It is a duck', 'It is a monkey', 'It is a dog'], correct: 2 },
     
-    // Números
-    { q: '¿Cómo se dice "Uno"?', g: '1️⃣', options: ['Two', 'One', 'Three', 'Four'], correct: 1 },
-    { q: '¿Cómo se dice "Dos"?', g: '2️⃣', options: ['Two', 'Five', 'Six', 'Ten'], correct: 0 },
-    { q: '¿Cómo se dice "Tres"?', g: '3️⃣', options: ['Four', 'Eight', 'Three', 'Seven'], correct: 2 },
-    { q: '¿Cómo se dice "Cinco"?', g: '5️⃣', options: ['Five', 'Nine', 'One', 'Six'], correct: 0 },
-    { q: '¿Cómo se dice "Diez"?', g: '🔟', options: ['Eight', 'Ten', 'Two', 'Four'], correct: 1 },
+    // Grammar: Verb To Be
+    { q: 'I ___ a student.', g: '👦', options: ['am', 'is', 'are', 'be'], correct: 0 },
+    { q: 'She ___ my mother.', g: '👩', options: ['am', 'is', 'are', 'be'], correct: 1 },
+    { q: 'They ___ my brothers.', g: '👦👦', options: ['am', 'is', 'are', 'be'], correct: 2 },
+    { q: 'It ___ a dog.', g: '🐶', options: ['am', 'is', 'are', 'be'], correct: 1 },
+    { q: 'You ___ my friend.', g: '🤝', options: ['am', 'is', 'are', 'be'], correct: 2 },
     
-    // Comida / Frutas
-    { q: '¿Cómo se dice "Manzana"?', g: '🍎', options: ['Banana', 'Orange', 'Apple', 'Grape'], correct: 2 },
-    { q: '¿Cómo se dice "Plátano"?', g: '🍌', options: ['Banana', 'Pear', 'Apple', 'Melon'], correct: 0 },
-    { q: '¿Cómo se dice "Uvas"?', g: '🍇', options: ['Strawberry', 'Grapes', 'Cherry', 'Lemon'], correct: 1 },
-    { q: '¿Cómo se dice "Naranja"?', g: '🍊', options: ['Orange', 'Apple', 'Mango', 'Peach'], correct: 0 },
-    { q: '¿Cómo se dice "Queso"?', g: '🧀', options: ['Bread', 'Milk', 'Cheese', 'Egg'], correct: 2 },
+    // Grammar: Present Simple
+    { q: 'Monkeys ___ bananas.', g: '🐒🍌', options: ['eats', 'eat', 'eating', 'ate'], correct: 1 },
+    { q: 'A dog ___ "woof".', g: '🐶', options: ['say', 'says', 'saying', 'said'], correct: 1 },
+    { q: 'Fish ___ in the water.', g: '🐟🌊', options: ['swim', 'swims', 'swimming', 'swam'], correct: 0 },
+    { q: 'Birds ___ in the sky.', g: '🐦☁️', options: ['fly', 'flies', 'flying', 'flew'], correct: 0 },
+    { q: 'I ___ my family.', g: '👨‍👩‍👧‍👦❤️', options: ['loves', 'love', 'loving', 'loved'], correct: 1 },
     
-    // Familia
-    { q: '¿Cómo se dice "Mamá"?', g: '👩', options: ['Dad', 'Mom', 'Brother', 'Sister'], correct: 1 },
-    { q: '¿Cómo se dice "Papá"?', g: '👨', options: ['Dad', 'Grandpa', 'Mom', 'Uncle'], correct: 0 },
-    { q: '¿Cómo se dice "Hermano"?', g: '👦', options: ['Sister', 'Brother', 'Dad', 'Baby'], correct: 1 },
-    { q: '¿Cómo se dice "Hermana"?', g: '👧', options: ['Aunt', 'Cousin', 'Sister', 'Mom'], correct: 2 },
-    { q: '¿Cómo se dice "Bebé"?', g: '👶', options: ['Baby', 'Grandma', 'Brother', 'Dad'], correct: 0 },
+    // Language function: Asking/Answering about family
+    { q: 'Who is she?', g: '👩', options: ['Yes, she is', 'He is my father', 'She is my mother', 'No, they are not'], correct: 2 },
+    { q: 'How old are you?', g: '🎂', options: ['I am 7 years old', 'I am fine', 'Yes, I am', 'My name is Tom'], correct: 0 },
+    { q: 'Is he your brother?', g: '👦', options: ['Yes, she is', 'Yes, he is', 'Yes, they are', 'Yes, I am'], correct: 1 },
+    { q: 'What is his name?', g: '🏷️👦', options: ['Her name is Ana', 'My name is Tom', 'His name is Leo', 'Yes, he is'], correct: 2 },
+    { q: 'Are they your parents?', g: '👫', options: ['Yes, they are', 'Yes, he is', 'Yes, she is', 'Yes, I am'], correct: 0 },
     
-    // Partes del Cuerpo
-    { q: '¿Cómo se dice "Mano"?', g: '🖐️', options: ['Foot', 'Hand', 'Head', 'Arm'], correct: 1 },
-    { q: '¿Cómo se dice "Ojo"?', g: '👁️', options: ['Nose', 'Ear', 'Eye', 'Mouth'], correct: 2 },
-    { q: '¿Cómo se dice "Nariz"?', g: '👃', options: ['Nose', 'Hair', 'Eye', 'Hand'], correct: 0 },
-    { q: '¿Cómo se dice "Boca"?', g: '👄', options: ['Ear', 'Mouth', 'Foot', 'Leg'], correct: 1 },
-    { q: '¿Cómo se dice "Oreja"?', g: '👂', options: ['Eye', 'Nose', 'Arm', 'Ear'], correct: 3 },
+    // Question Words: What / Where
+    { q: '___ is the cat? It is in the house.', g: '🐱🏠', options: ['What', 'Where', 'Who', 'How'], correct: 1 },
+    { q: '___ is that? It is a lion.', g: '🦁', options: ['Where', 'Who', 'What', 'How'], correct: 2 },
+    { q: '___ is the dog? It is in the park.', g: '🐶🌳', options: ['Who', 'What', 'Where', 'When'], correct: 2 },
+    { q: '___ do monkeys eat? Bananas!', g: '🐒🍌', options: ['Where', 'What', 'Who', 'Why'], correct: 1 },
+    { q: '___ is your father? He is at work.', g: '👨🏢', options: ['What', 'Who', 'Where', 'How'], correct: 2 },
     
-    // Objetos y Clima
-    { q: '¿Cómo se dice "Sol"?', g: '☀️', options: ['Sun', 'Moon', 'Star', 'Cloud'], correct: 0 },
-    { q: '¿Cómo se dice "Luna"?', g: '🌙', options: ['Rain', 'Moon', 'Sun', 'Sky'], correct: 1 },
-    { q: '¿Cómo se dice "Estrella"?', g: '⭐', options: ['Cloud', 'Earth', 'Star', 'Sun'], correct: 2 },
-    { q: '¿Cómo se dice "Carro" o "Coche"?', g: '🚗', options: ['Train', 'Bike', 'Bus', 'Car'], correct: 3 },
-    { q: '¿Cómo se dice "Casa"?', g: '🏠', options: ['House', 'School', 'Park', 'Store'], correct: 0 }
+    // Animal Habitats
+    { q: 'Where does a fish live?', g: '🐟🌊', options: ['In a tree', 'In the water', 'In the desert', 'On a farm'], correct: 1 },
+    { q: 'Where does a monkey live?', g: '🐒🌴', options: ['In the jungle', 'In the ocean', 'In the house', 'In the snow'], correct: 0 },
+    { q: 'Where does a cow live?', g: '🐮🏡', options: ['In a tree', 'In the jungle', 'On a farm', 'In the city'], correct: 2 },
+    { q: 'Where does a bird live?', g: '🐦🌳', options: ['In the water', 'In a tree', 'Underground', 'In a house'], correct: 1 },
+    { q: 'Where does a camel live?', g: '🐫🏜️', options: ['In the jungle', 'In the desert', 'In the snow', 'In the river'], correct: 1 },
+    
+    // Animal Families (Babies)
+    { q: 'What is a baby dog called?', g: '🐶🍼', options: ['Kitten', 'Calf', 'Puppy', 'Cub'], correct: 2 },
+    { q: 'What is a baby cat called?', g: '🐱🍼', options: ['Puppy', 'Kitten', 'Foal', 'Chick'], correct: 1 },
+    { q: 'What is a baby cow called?', g: '🐮🍼', options: ['Calf', 'Lamb', 'Piglet', 'Puppy'], correct: 0 },
+    { q: 'What is a baby sheep called?', g: '🐑🍼', options: ['Cub', 'Chick', 'Kitten', 'Lamb'], correct: 3 },
+    { q: 'What is a baby chicken called?', g: '🐔🍼', options: ['Chick', 'Puppy', 'Calf', 'Lamb'], correct: 0 }
 ];
 
 let currentQuestionIndex = 0;
@@ -67,19 +69,17 @@ const resultScreen = document.getElementById('result-screen');
 const scoreDisplay = document.getElementById('score');
 const finalMessage = document.getElementById('final-message');
 
-// Nuevos elementos para la explicación
 const explanationContainer = document.getElementById('explanation-container');
 const explanationTitle = document.getElementById('explanation-title');
 const explanationText = document.getElementById('explanation-text');
 const pronounceBtn = document.getElementById('pronounce-btn');
 const nextBtn = document.getElementById('next-btn');
 
-// Función de pronunciación (Web Speech API)
 function playPronunciation(word) {
     if ('speechSynthesis' in window) {
         const utterance = new SpeechSynthesisUtterance(word);
         utterance.lang = 'en-US';
-        utterance.rate = 0.8; // Más lento para que los niños escuchen bien
+        utterance.rate = 0.8;
         window.speechSynthesis.speak(utterance);
     } else {
         alert("Tu navegador no soporta la función de sonido 😔");
@@ -105,7 +105,7 @@ function loadQuestion() {
     questionCounter.textContent = `Pregunta ${currentQuestionIndex + 1} de ${questions.length}`;
 
     optionsContainer.innerHTML = '';
-    explanationContainer.classList.add('hidden'); // Ocultar explicación al cargar
+    explanationContainer.classList.add('hidden');
 
     currentQ.options.forEach((option, index) => {
         const button = document.createElement('button');
@@ -139,13 +139,9 @@ function selectOption(selectedIndex, correctIndex, buttonElement) {
         explanationText.textContent = `La respuesta correcta es "${correctWord}".`;
     }
 
-    // Mostrar explicación
     explanationContainer.classList.remove('hidden');
-    
-    // Pronunciar automáticamente la respuesta correcta
     playPronunciation(correctWord);
 
-    // Asignar funciones a los botones
     pronounceBtn.onclick = () => playPronunciation(correctWord);
     
     nextBtn.onclick = () => {
