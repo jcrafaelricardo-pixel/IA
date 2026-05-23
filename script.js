@@ -5,6 +5,7 @@ let currentQuestions = [];
 let currentQuestionIndex = 0;
 let score = 0;
 let globalScores = {};
+let subjectStates = {};
 
 // Referencias del DOM
 const mainMenu = document.getElementById('main-menu');
@@ -43,11 +44,21 @@ function startSubject(subjectKey) {
     }
     
     currentSubject = subjectKey;
-    // Copiar y mezclar las preguntas de la materia
-    currentQuestions = [...window.quizData[subjectKey]].sort(() => Math.random() - 0.5);
     
-    currentQuestionIndex = 0;
-    score = 0;
+    // Si no tiene estado guardado o ya la había terminado, la reiniciamos
+    if (!subjectStates[subjectKey] || subjectStates[subjectKey].finished) {
+        subjectStates[subjectKey] = {
+            questions: [...window.quizData[subjectKey]].sort(() => Math.random() - 0.5),
+            currentIndex: 0,
+            score: 0,
+            finished: false
+        };
+    }
+    
+    // Cargar estado guardado
+    currentQuestions = subjectStates[subjectKey].questions;
+    currentQuestionIndex = subjectStates[subjectKey].currentIndex;
+    score = subjectStates[subjectKey].score;
     
     subjectHeader.textContent = subjectNames[subjectKey];
     
@@ -91,6 +102,7 @@ function selectOption(selectedIndex, correctIndex, buttonElement) {
     if (selectedIndex === correctIndex) {
         buttonElement.classList.add('correct');
         score++;
+        subjectStates[currentSubject].score = score; // Guardar score
         explanationTitle.textContent = '¡Correcto! 🌟';
         explanationTitle.style.color = '#2ED573';
         explanationText.textContent = currentQ.exp || `¡Muy bien! La respuesta correcta es "${correctWord}".`;
@@ -111,6 +123,8 @@ function selectOption(selectedIndex, correctIndex, buttonElement) {
     
     nextBtn.onclick = () => {
         currentQuestionIndex++;
+        subjectStates[currentSubject].currentIndex = currentQuestionIndex; // Guardar progreso
+        
         if (currentQuestionIndex < currentQuestions.length) {
             loadQuestion();
         } else {
@@ -139,6 +153,9 @@ function playAudio(text) {
 }
 
 function showResults() {
+    // Marcar como finalizado para que se reinicie si vuelve a entrar
+    subjectStates[currentSubject].finished = true;
+    
     quizContainer.classList.add('hidden');
     resultScreen.classList.remove('hidden');
     scoreDisplay.textContent = score;
