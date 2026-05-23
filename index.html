@@ -3,26 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>¡Mi Primer Examen de Inglés!</title>
+    <title>¡Simulacro Pruebas Saber!</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Archivos de datos de preguntas -->
+    <script src="data/english.js"></script>
+    <script src="data/naturales.js"></script>
+    <script src="data/matematicas.js"></script>
+    <script src="data/lenguaje.js"></script>
+    <script src="data/sociales.js"></script>
 </head>
 <body>
     <div class="app-container">
-        <header>
-            <h1>🌟 ¡Simulacro de Inglés Divertido! 🌟</h1>
-            <div class="progress-bar">
-                <div class="progress" id="progress"></div>
+        <!-- Pantalla del Menú Principal -->
+        <div id="main-menu">
+            <h1>🎓 Simulacro Pruebas Saber 🎓</h1>
+            <h2>Primer Grado</h2>
+            <p>Selecciona la materia que deseas practicar:</p>
+            <div class="subjects-grid">
+                <button class="subject-card" onclick="startSubject('lenguaje')" style="background-color: #FF9F43;">
+                    <span class="subject-icon">📚</span>
+                    <span class="subject-title">Lengua Castellana</span>
+                </button>
+                <button class="subject-card" onclick="startSubject('matematicas')" style="background-color: #54A0FF;">
+                    <span class="subject-icon">🔢</span>
+                    <span class="subject-title">Matemáticas</span>
+                </button>
+                <button class="subject-card" onclick="startSubject('naturales')" style="background-color: #10AC84;">
+                    <span class="subject-icon">🌱</span>
+                    <span class="subject-title">Ciencias Naturales</span>
+                </button>
+                <button class="subject-card" onclick="startSubject('sociales')" style="background-color: #FF6B6B;">
+                    <span class="subject-icon">🌍</span>
+                    <span class="subject-title">Ciencias Sociales</span>
+                </button>
+                <button class="subject-card" onclick="startSubject('english')" style="background-color: #9B59B6;">
+                    <span class="subject-icon">🇬🇧</span>
+                    <span class="subject-title">Inglés</span>
+                </button>
             </div>
-            <p id="question-counter">Pregunta 1 de 40</p>
-        </header>
+        </div>
 
-        <main id="quiz-container">
+        <!-- Pantalla del Cuestionario -->
+        <main id="quiz-container" class="hidden">
+            <header>
+                <h1 id="subject-header">Materia</h1>
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <p id="question-counter">Pregunta 1</p>
+                <button id="return-menu-btn" onclick="returnToMenu()">🏠 Volver al Menú</button>
+            </header>
+
             <div class="question-card" id="question-card">
-                <div class="graphic" id="graphic">🐶</div>
-                <h2 id="question-text">¿Cómo se dice "Perro" en inglés?</h2>
+                <div class="graphic" id="graphic"></div>
+                <h2 id="question-text">Pregunta</h2>
                 <div class="options" id="options-container">
-                    <!-- Options will be injected here by JS -->
+                    <!-- Opciones inyectadas por JS -->
                 </div>
                 
                 <!-- Contenedor de explicación y sonido -->
@@ -37,16 +75,21 @@
             </div>
         </main>
 
+        <!-- Pantalla de Resultados -->
         <div id="result-screen" class="hidden">
             <h2 id="final-message">¡Gran Trabajo!</h2>
             <div class="score-display">
-                <span id="score">0</span> / 40
+                <span id="score">0</span> / <span id="total-questions">0</span>
             </div>
             <div class="graphic-large" id="result-graphic">🏆</div>
-            <button id="restart-btn" onclick="restartQuiz()">Jugar de Nuevo 🔄</button>
+            <div class="action-buttons">
+                <button id="restart-btn" onclick="restartQuiz()">Repetir Materia 🔄</button>
+                <button id="return-menu-result-btn" class="action-btn next-btn" onclick="returnToMenu()">Ir al Menú 🏠</button>
+            </div>
         </div>
     </div>
 
+    <!-- Script principal de lógica -->
     <script src="script.js"></script>
 </body>
 </html>
