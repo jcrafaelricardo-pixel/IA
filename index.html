@@ -43,6 +43,9 @@
                     <span class="subject-title">Inglés</span>
                 </button>
             </div>
+            <div class="menu-actions" style="margin-top: 30px;">
+                <button class="action-btn" onclick="showConsolidatedResults()" style="background-color: #34495E;">📊 Ver Resultados Consolidados</button>
+            </div>
         </div>
 
         <!-- Pantalla del Cuestionario -->
@@ -85,6 +88,17 @@
             <div class="action-buttons">
                 <button id="restart-btn" onclick="restartQuiz()">Repetir Materia 🔄</button>
                 <button id="return-menu-result-btn" class="action-btn next-btn" onclick="returnToMenu()">Ir al Menú 🏠</button>
+            </div>
+        </div>
+
+        <!-- Pantalla de Resultados Consolidados -->
+        <div id="consolidated-screen" class="hidden">
+            <h2 style="color: var(--primary); font-size: 2rem; margin-bottom: 20px;">📊 Tus Resultados Consolidados</h2>
+            <div id="consolidated-list">
+                <!-- Se llenará con JS -->
+            </div>
+            <div class="action-buttons" style="margin-top: 30px;">
+                <button class="action-btn next-btn" onclick="returnToMenuFromConsolidated()">Volver al Menú 🏠</button>
             </div>
         </div>
     </div>

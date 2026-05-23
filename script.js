@@ -4,6 +4,7 @@ let currentSubject = '';
 let currentQuestions = [];
 let currentQuestionIndex = 0;
 let score = 0;
+let globalScores = {};
 
 // Referencias del DOM
 const mainMenu = document.getElementById('main-menu');
@@ -143,6 +144,11 @@ function showResults() {
     scoreDisplay.textContent = score;
     totalQuestionsDisplay.textContent = currentQuestions.length;
     
+    globalScores[currentSubject] = {
+        score: score,
+        total: currentQuestions.length
+    };
+    
     progress.style.width = '100%';
     questionCounter.textContent = '¡Completado!';
 
@@ -169,5 +175,45 @@ function returnToMenu() {
     }
     quizContainer.classList.add('hidden');
     resultScreen.classList.add('hidden');
+    mainMenu.classList.remove('hidden');
+}
+
+const consolidatedScreen = document.getElementById('consolidated-screen');
+const consolidatedList = document.getElementById('consolidated-list');
+
+function showConsolidatedResults() {
+    mainMenu.classList.add('hidden');
+    consolidatedScreen.classList.remove('hidden');
+    
+    consolidatedList.innerHTML = '';
+    let anyResult = false;
+    
+    for (const [key, name] of Object.entries(subjectNames)) {
+        if (globalScores[key]) {
+            anyResult = true;
+            const div = document.createElement('div');
+            div.className = 'consolidated-item';
+            
+            const nameSpan = document.createElement('span');
+            nameSpan.className = 'subject';
+            nameSpan.textContent = name;
+            
+            const scoreSpan = document.createElement('span');
+            scoreSpan.className = 'score';
+            scoreSpan.textContent = `${globalScores[key].score} / ${globalScores[key].total}`;
+            
+            div.appendChild(nameSpan);
+            div.appendChild(scoreSpan);
+            consolidatedList.appendChild(div);
+        }
+    }
+    
+    if (!anyResult) {
+        consolidatedList.innerHTML = '<p style="text-align:center; color: #747D8C;">Aún no has completado ninguna materia.</p>';
+    }
+}
+
+function returnToMenuFromConsolidated() {
+    consolidatedScreen.classList.add('hidden');
     mainMenu.classList.remove('hidden');
 }
